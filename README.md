@@ -87,7 +87,7 @@ chỉ giữ 4 chấm lớn, M dày hơn — để rõ khi pin trên taskbar). `b
   (chỉ cần nhập Rộng hoặc Cao, chiều còn lại tự tính theo đúng tỉ lệ ảnh gốc của từng file).
   Xem trước kích thước **cũ → mới** với khung so sánh. Ghi đè trực tiếp lên file gốc.
 - **FBF Viewer** — kéo thả 1 hoặc **nhiều folder cùng lúc** (hoặc kéo thẳng các file ảnh, vd `walk_00.png`
-  ... `walk_23.png`). App quét cả folder con, mỗi chuỗi ảnh thành 1 dòng trong **Playlist** bên trái
+  ... `walk_23.png`, hoặc kiểu Windows `walk.png`, `walk (1).png`, `walk (2).png`...). App quét cả folder con, mỗi chuỗi ảnh thành 1 dòng trong **Playlist** bên trái
   (folder có nhiều chuỗi khác tên thì hiện `tên folder / tên chuỗi`). Click tên nào thì play chuỗi đó.
   Playlist luôn hiện sẵn, thả thêm sẽ nối vào playlist, nút ✕ để bỏ 1 chuỗi, **Xóa hết** để làm mới.
   Play/Pause, tua từng khung, chỉnh FPS (mặc định 30, có 3 nút chọn nhanh 30/15/12), tốc độ x1–x4, nút Loop Ping-pong, Tua ngược và Chỉ play 1 lần (dừng ở khung cuối, bấm Play lại thì chạy lại từ đầu).

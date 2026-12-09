@@ -140,6 +140,27 @@ function makePreviewPane(prefix) {
   };
 }
 
+// Tach ten chuoi hinh thanh { group, num }: "walk_07" -> walk/7, "walk 12" -> walk/12,
+// kieu Windows "walk (3)" -> walk/3 (file "walk" khong so = khung 0 cua cung chuoi).
+function splitName(base) {
+  let m = base.match(/^(.*?)\s*\((\d+)\)$/);
+  if (m) return { group: m[1], num: parseInt(m[2], 10) };
+  m = base.match(/^(.*?)[-_\s]?(\d+)$/);
+  if (m) return { group: m[1], num: parseInt(m[2], 10) };
+  return { group: base, num: 0 };
+}
+
+// Xep file chuoi hinh: theo thu muc, ten chuoi, roi so khung (1, 2 ... 10, khong phai 1, 10, 2)
+function compareFrames(a, b) {
+  const da = path.dirname(a), db = path.dirname(b);
+  if (da !== db) return da.localeCompare(db, undefined, { numeric: true, sensitivity: "base" });
+  const na = path.basename(a, path.extname(a)), nb = path.basename(b, path.extname(b));
+  const sa = splitName(na), sb = splitName(nb);
+  return sa.group.localeCompare(sb.group, undefined, { numeric: true, sensitivity: "base" })
+    || sa.num - sb.num
+    || a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+}
+
 const fileUrlOf = (p, v) => require("url").pathToFileURL(p).href + (v ? "?v=" + v : "");
 const sizeCache = new Map(); // filePath -> { width, height } (xoa khi file bi sua)
 async function cachedSize(p) {
@@ -620,7 +641,7 @@ function makeDropzoneFileList(dropEl, { acceptExt = [".png"], onChange } = {}) {
 
   // Explorer tha file theo thu tu chon (vd 3, 4 ... 15, 1, 2) -> xep lai theo so tu nhien: 1, 2, 3 ... 10, 11
   function sortFiles() {
-    files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+    files.sort(compareFrames);
   }
   clearBtn.addEventListener("click", () => { files = []; render(); });
 
@@ -1685,12 +1706,6 @@ function makeDropzoneFileList(dropEl, { acceptExt = [".png"], onChange } = {}) {
 
   // pathToFileURL ma hoa dung dau cach, #, % ... trong duong dan Windows.
   const fileUrl = (p) => require("url").pathToFileURL(p).href;
-
-  function splitName(base) {
-    const m = base.match(/^(.*?)[-_\s]?(\d+)$/);
-    if (m) return { group: m[1], num: parseInt(m[2], 10) };
-    return { group: base, num: 0 };
-  }
 
   for (const el of [stageEl, playlistEl]) {
     setupDropzoneVisuals(el);
