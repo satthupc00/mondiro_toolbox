@@ -4,12 +4,14 @@ const fs = require("fs");
 const { initLicense, isLocked } = require("./license.js");
 const { initUpdater } = require("./updater.js");
 
-// Keeps the taskbar grouping / hover name as "Mondiro Toolbox" instead of "Electron".
+// Keeps the taskbar grouping / hover name as "M Toolbox" instead of "Electron".
 // Must match build.appId in package.json.
 if (process.platform === "win32") {
   app.setAppUserModelId("com.mondiro.toolbox");
 }
-app.setName("Mondiro Toolbox");
+// Giữ thư mục dữ liệu từ trước khi đổi tên app, để không mất key kích hoạt và cài đặt cũ (KEEP-OLD)
+app.setPath("userData", path.join(app.getPath("appData"), "Mondiro Toolbox")); // KEEP-OLD
+app.setName("M Toolbox");
 
 let mainWindow;
 
@@ -45,7 +47,7 @@ function createWindow() {
     y: state.y,
     minWidth: MIN_WIDTH,
     minHeight: MIN_HEIGHT,
-    title: "Mondiro Toolbox",
+    title: "M Toolbox",
     backgroundColor: "#1F2126",
     // An thanh tieu de Windows: header Mondiro la thanh tieu de, 3 nut cua so nam de goc phai cung mau header
     titleBarStyle: "hidden",

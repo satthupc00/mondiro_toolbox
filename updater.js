@@ -1,12 +1,11 @@
 // ---------------------------------------------------------------------------
 // Auto update — installed copies check GitHub Releases of this repo (see "publish" in
-// package.json) at startup and every hour. A newer version is downloaded in the background, then
+// package.json) only when the user clicks the update button. A newer version is then downloaded and
 // the user is asked to restart; if they choose "later" it installs on the next quit.
 // Only works for copies installed with the Setup .exe (NSIS), not the portable .exe.
 // ---------------------------------------------------------------------------
 const { app, ipcMain, dialog, net } = require('electron');
 
-const CHECK_EVERY_MS = 60 * 60 * 1000;
 const LATEST_YML = 'https://github.com/satthupc00/mondiro_toolbox/releases/latest/download/latest.yml';
 
 function compareVersions(a, b) {
@@ -18,8 +17,7 @@ function compareVersions(a, b) {
   return 0;
 }
 
-// true = this copy is the newest release, false = a newer one exists, null = couldn't tell
-// (offline). Reads the same latest.yml the updater uses, so it also works when run with npm start.
+// Newest released version, or null when offline. Reads the same latest.yml the updater uses, so it also works when run with npm start.
 async function fetchLatestVersion() {
   try {
     const res = await net.fetch(`${LATEST_YML}?t=${Date.now()}`, { cache: 'no-store' });
@@ -30,11 +28,6 @@ async function fetchLatestVersion() {
     return null;
   }
 }
-
-ipcMain.handle('check-latest', async () => {
-  const latest = await fetchLatestVersion();
-  return { result: latest ? compareVersions(app.getVersion(), latest) >= 0 : null };
-});
 
 // Set by initUpdater in the installed app; null when run with npm start.
 let updater = null;
@@ -72,7 +65,7 @@ function initUpdater(getWindow) {
     const { response } = await dialog.showMessageBox(getWindow(), {
       type: 'info',
       title: 'Có bản cập nhật',
-      message: 'Bản mới của Mondiro Toolbox đã tải xong',
+      message: 'Bản mới của M Toolbox đã tải xong',
       detail: 'Khởi động lại app để cập nhật ngay?',
       buttons: ['Cập nhật ngay', 'Để sau'],
       defaultId: 0,
@@ -98,8 +91,6 @@ function initUpdater(getWindow) {
 
   const check = () => autoUpdater.checkForUpdates().catch(() => {});
   updater = { check, askInstall, downloadedVersion: () => downloaded && downloaded.version };
-  setTimeout(check, 3000);
-  setInterval(check, CHECK_EVERY_MS);
 }
 
 module.exports = { initUpdater };

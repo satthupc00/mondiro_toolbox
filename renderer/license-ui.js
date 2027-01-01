@@ -26,12 +26,6 @@
   // "latest" in green next to the name while this copy is the newest release on GitHub.
   const latestTag = el('span', { class: 'latest', text: 'latest', hidden: '' });
   if (versionEl) versionEl.replaceWith(latestTag);
-  const refreshLatest = async () => {
-    try {
-      const latest = await call('check-latest');
-      if (latest !== null) { latestTag.hidden = !latest; setUpd(latest ? 'ok' : null); }
-    } catch (e) { /* keep the previous state */ }
-  };
 
   // ---- top-right: update button, icon only (m-skill 2b). States shown by colour/animation + tooltip:
   // checking / downloading = spinning, available = green pulse (click to restart & install), ok = green.
@@ -52,8 +46,6 @@
     updBtn.title = title || UPD_TITLE[state] || 'Kiểm tra cập nhật';
     updBtn.setAttribute('aria-label', updBtn.title);
   }
-  refreshLatest();
-  setInterval(refreshLatest, 60 * 60 * 1000);
 
   // ---- lock screen ----
   const REASONS = {
@@ -73,7 +65,7 @@
     el('div', { class: 'lock-card' }, [
       el('div', { class: 'lock-brand' }, [
         el('img', { class: 'lock-logo', src: '../build/icon-small.svg', alt: '' }),
-        el('div', {}, [el('span', { class: 'brand-red', text: 'Mondiro' }), el('span', { class: 'brand-white', text: ' Toolbox' })])
+        el('div', {}, [el('span', { class: 'brand-red', text: 'M' }), el('span', { class: 'brand-white', text: ' Toolbox' })])
       ]),
       lockMsg,
       keyForm

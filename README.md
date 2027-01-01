@@ -1,4 +1,4 @@
-# Mondiro Toolbox (bản Electron)
+# M Toolbox (bản Electron)
 
 Gộp 8 tool: Merge Atlas, Blur Symbols, Crop FBF, Rename, Resize, FBF Viewer, MP4 → GIF, Particle CC Porting thành 1 app duy nhất,
 giao diện y theo bản mockup đã duyệt (sidebar icon-rail thu gọn/mở rộng, icon thật, bo góc).
